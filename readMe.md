@@ -26,9 +26,14 @@
 
 相比于sigmod文章来说,这篇文章核心idea的内容很少,能中估计是建模好+在DuckDB实现测了.这里还是用的每一个元组都调一次LLM.
 
+
+## Abacus: A Cost-Based Optimizer for Semantic Operator Systems
+语义运算符质量的不确定性，加上缺乏用于估计运算符质量、成本和延迟的原则性模型（例如基数估计器、直方图等），使得基于成本的优化充满挑战。
+
+
 ## Accelerating Approximate Analytical Join Queries [SIGMOD2026  Jun.]
 
-这篇文章在玩理论,没有很大的一些读的兴趣,而且对比的baselines都很naive.感觉问题定义的不是非常好(假设Oracle一定完全正确,而Embedding犯错概率相对比较大),读起来没有SEMA收益多.图一的例子用自链接没有排除自己跟自己的操作,另外,每一次join调用大模型开销很大,为什么不利用减枝策略去减少join操作呢? [论文链接](SIGMOD'26_Accelerating_Approximate_Analytical_Join_Queries.pdf)
+这篇文章在玩理论,没有很大的一些读的兴趣,而且对比的baselines都很naive.感觉问题定义的不是非常好(假设Oracle一定完全正确,而Embedding犯错概率相对比较大),读起来没有SEMA收益多.图一的例子用自链接没有排除自己跟自己的操作,另外,每一次join调用大模型开销很大,为什么不利用减枝策略去减少join操作呢? [论文链接](./papers/SIGMOD'26_Accelerating_Approximate_Analytical_Join_Queries.pdf)
 
 一些例子感觉很离谱:
 - 学术/内容查重率估(文本 Join):拿一篇新文章的每一句话,去和海量参考文献库里的每一句话做语义比对,统计 `COUNT(*)` 看有多少比例的句子属于洗稿/改写. **查重真这么做你看他一天能不能查完,举这个例子离谱的很,纯虚造场景.**
@@ -36,7 +41,13 @@
 
 ## Cut Costs, Not Accuracy: LLM-Powered Data Processing with Guarantees [SIGMOD 2025 Dec.]
 
-研究的是如何在大规模文本数据处理中,通过大小模型级联大幅降低调用昂贵大模型的成本,同时提供严格、可证明的统计质量保证?这个文章纯玩理论,可读兴致不高,不过核心思想可以借鉴.本质上这个文章idea借鉴的Lotus的,Lotus就是通过模型级联降低大模型成本的 [论文链接](SIGMOD'26_Cut Costs.pdf)
+研究的是如何在大规模文本数据处理中,通过大小模型级联大幅降低调用昂贵大模型的成本,同时提供严格、可证明的统计质量保证?这个文章纯玩理论,可读兴致不高,不过核心思想可以借鉴.本质上这个文章idea借鉴的Lotus的,Lotus就是通过模型级联降低大模型成本的 [论文链接](./papers/SIGMOD'26_Cut Costs.pdf)
 
 在数据系统中使用顶尖大模型(Oracle)处理海量文本准确率高,但成本极高;使用廉价小模型(Proxy)成本低很多,但结果质量会下降.主流做法是首先采样,然后根据小模型输出的置信度分数（Proxy Scores,如 log-probabilities）设定一个级联阈值 $\rho$——置信度高于阈值的交由小模型直接处理,低于阈值的交由大模型兜底.不过采样过程忽视了任务目标和数据分布特征,导致阈值估计过于保守,省钱效果有限.
+
+
+
+## VectraFlow: Long-Horizon Semantic Processing over Data and Event Streams with LLMs [arXiv 2026 Jun.]
+
+它将CEP扩展到非结构化文档流,通过将基于 LLM 的事件提取与基于自动机的时序模式匹配无缝融合来实现.目前这个文章没有代码和习惯查询数据. [论文链接](./papers/arxiv'26_VectraFlow.pdf)
 
