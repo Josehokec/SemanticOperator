@@ -27,8 +27,12 @@
 相比于sigmod文章来说,这篇文章核心idea的内容很少,能中估计是建模好+在DuckDB实现测了.这里还是用的每一个元组都调一次LLM.
 
 
-## Abacus: A Cost-Based Optimizer for Semantic Operator Systems
-语义运算符质量的不确定性，加上缺乏用于估计运算符质量、成本和延迟的原则性模型（例如基数估计器、直方图等），使得基于成本的优化充满挑战。
+## 4. Abacus: A Cost-Based Optimizer for Semantic Operator Systems  [VLDB 2026 19(5)]
+不仅仅关注回答开销,还关注回答质量等因素,考虑了很多参数,修改了级联算法以此来获得较优计划.基本上语义算子要对比的baseline都应该需要有它. [论文链接](./papers/VLDB'26_Abacus.pdf)
+
+不过不理解为什么搞那么大参数空间,多臂老虎机最后选的时候估计也不会探索如此庞大空间的.
+
+
 
 
 ## Accelerating Approximate Analytical Join Queries [SIGMOD2026  Jun.]
@@ -41,7 +45,7 @@
 
 ## Cut Costs, Not Accuracy: LLM-Powered Data Processing with Guarantees [SIGMOD 2025 Dec.]
 
-研究的是如何在大规模文本数据处理中,通过大小模型级联大幅降低调用昂贵大模型的成本,同时提供严格、可证明的统计质量保证?这个文章纯玩理论,可读兴致不高,不过核心思想可以借鉴.本质上这个文章idea借鉴的Lotus的,Lotus就是通过模型级联降低大模型成本的 [论文链接](./papers/SIGMOD'26_Cut Costs.pdf)
+这篇文章提出来的方法叫做BARGAIN.研究的是如何在大规模文本数据处理中,通过大小模型级联大幅降低调用昂贵大模型的成本,同时提供严格、可证明的统计质量保证?这个文章纯玩理论,可读兴致不高,不过核心思想可以借鉴.本质上这个文章idea借鉴的Lotus的,Lotus就是通过模型级联降低大模型成本的 [论文链接](./papers/SIGMOD'26_Cut Costs.pdf)
 
 在数据系统中使用顶尖大模型(Oracle)处理海量文本准确率高,但成本极高;使用廉价小模型(Proxy)成本低很多,但结果质量会下降.主流做法是首先采样,然后根据小模型输出的置信度分数（Proxy Scores,如 log-probabilities）设定一个级联阈值 $\rho$——置信度高于阈值的交由小模型直接处理,低于阈值的交由大模型兜底.不过采样过程忽视了任务目标和数据分布特征,导致阈值估计过于保守,省钱效果有限.
 
